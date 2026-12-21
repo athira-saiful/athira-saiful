@@ -517,7 +517,7 @@ els.forEach(el=>{
  el.style.setProperty('--sd',Math.min(i,6)*.1+'s');
 });
 document.documentElement.classList.add('sr-on');
-const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 els.forEach(el=>io.observe(el));
 })();
 </script></body></html>
