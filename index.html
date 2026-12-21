@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Walimatulurus</title>
+<meta name="claude:search" content="Kad kahwin digital Melayu (e-kad walimatulurus) bertema selam skuba. Tetamu menatal ke bawah seperti menyelam: ada kiraan detik, lokasi, aturcara, tema pakaian dan RSVP melalui borang Google. Warna biru tua, biru dusty, putih dan kuning lembut; gaya moden futuristik.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&display=swap">
+<style>
+:root{--ink:#F4F7FA;--mut:#B6C4D2;--dust:#8FA9C2;--sun:#F4E6A8;--deep:#0B1B2E;--abyss:#03060C;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Sora',system-ui,sans-serif;font-weight:300;color:var(--ink);background:linear-gradient(180deg,#12304D 0,#0B1B2E 22%,#07101D 55%,#03060C 100%);line-height:1.7}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+canvas#bub{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+section{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 28px;max-width:560px;margin:0 auto}
+.k{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--sun);margin:0 0 18px}
+h1,h2{font-weight:200;margin:0;letter-spacing:.02em}
+h1{font-size:clamp(34px,10vw,52px);line-height:1.15}
+h2{font-size:clamp(26px,7vw,34px);line-height:1.25}
+p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.amp{font-size:22px;color:var(--sun);margin:10px 0;display:block}
+.rv{transition:opacity 1s ease,transform 1s ease}
+.js .rv{opacity:0;transform:translateY(26px)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{transition:none}.js .rv{opacity:1;transform:none}}
+.ring{width:210px;height:210px;position:relative;margin:0 auto 34px}
+.ring svg{position:absolute;inset:0}
+.ring .tick{transform-origin:105px 105px;animation:rot 60s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ring .tick{animation:none}}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:200;font-size:34px;letter-spacing:.08em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;font:inherit;font-size:14px;font-weight:400;letter-spacing:.06em;text-decoration:none;cursor:pointer;border:1px solid var(--dust);color:var(--ink);background:transparent}
+.btn.p{background:var(--sun);border-color:var(--sun);color:var(--deep);font-weight:600}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;margin:26px 0 8px}
+.cd div{border:1px solid rgba(143,169,194,.4);border-radius:16px;padding:14px 4px;background:rgba(143,169,194,.07)}
+.cd b{display:block;font-size:28px;font-weight:200}
+.cd span{font-size:10px;letter-spacing:.2em;color:var(--dust);text-transform:uppercase}
+.log{list-style:none;margin:26px 0 0;padding:0 0 0 22px;text-align:left;width:100%;border-left:1px solid var(--dust)}
+.log li{position:relative;padding:0 0 26px 18px}
+.log li::before{content:"";position:absolute;left:-28px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--deep);border:2px solid var(--sun)}
+.log time{display:block;font-size:12px;letter-spacing:.2em;color:var(--sun)}
+.sw{display:flex;gap:30px;justify-content:center;margin-top:26px}
+.sw i{display:block;width:70px;height:70px;border-radius:50%;margin:0 auto 12px;border:1px solid var(--ink)}
+.sw span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dust)}
+.f{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:22px;text-align:left}
+label{font-size:12px;letter-spacing:.14em;color:var(--dust);text-transform:uppercase}
+input,select,textarea{width:100%;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--dust);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:16px}
+select option{color:#0B1B2E}
+textarea{padding:12px 16px;resize:vertical}
+#gauge{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;color:var(--sun)}
+#gauge i{display:block;width:2px;height:120px;background:rgba(143,169,194,.35);position:relative}
+#gauge i u{position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--sun)}
+small{display:block;margin-top:40px;font-size:11px;letter-spacing:.2em;color:var(--dust)}
+.int{list-style:none;margin:28px 0 0;padding:0;width:100%;display:flex;flex-direction:column;gap:12px}
+.int li{display:flex;align-items:center;gap:18px;text-align:left;padding:14px 18px;border:1px solid rgba(143,169,194,.4);border-radius:18px;background:rgba(143,169,194,.07)}
+.int svg{flex:none;width:48px;height:40px}
+.int b{display:block;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sun)}
+.int span{font-size:14px;color:var(--mut)}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="bub" aria-hidden="true"></canvas>
+<div id="gauge" aria-hidden="true"><span id="gm">0 m</span><i><u id="gu"></u></i></div>
+
+<section id="s1">
+  <p class="k rv">Walimatulurus</p>
+  <div class="ring rv" aria-hidden="true">
+    <svg viewBox="0 0 210 210"><circle cx="105" cy="105" r="100" fill="none" stroke="#8FA9C2" stroke-opacity=".5"/><g class="tick"><circle cx="105" cy="105" r="92" fill="none" stroke="#F4E6A8" stroke-width="3" stroke-dasharray="1.5 11.5"/></g><circle cx="105" cy="105" r="78" fill="rgba(143,169,194,.08)" stroke="#8FA9C2" stroke-opacity=".35"/></svg>
+    <b data-k="ini"></b>
+  </div>
+  <h1 class="rv"><span data-k="bride"></span><span class="amp">&amp;</span><span data-k="groom"></span></h1>
+  <p class="rv" style="margin-top:22px" data-k="dateLong"></p>
+  <a class="btn p rv" href="#s2" style="margin-top:22px">Buka jemputan ↓</a>
+</section>
+
+<section id="s2">
+  <p class="k rv">Assalamualaikum w.b.t.</p>
+  <h2 class="rv">Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang</h2>
+  <p class="rv" style="margin-top:24px"><span data-k="parentsBride"></span><br>dengan penuh hormatnya menjemput<br>Dato’ / Datin / Tuan / Puan / Encik / Cik<br>ke majlis perkahwinan puteri kami</p>
+  <h2 class="rv" data-k="brideFull" style="margin-top:8px"></h2>
+  <span class="amp rv">bersama</span>
+  <h2 class="rv" data-k="groomFull"></h2>
+  <p class="rv" style="margin-top:14px"><span data-k="parentsGroom"></span></p>
+</section>
+
+<section id="s3">
+  <p class="k rv">Tarikh &amp; Tempat</p>
+  <h2 class="rv" data-k="dateLong"></h2>
+  <p class="rv" style="margin-top:10px" data-k="timeTxt"></p>
+  <p class="rv" data-k="venue"></p>
+  <div class="cd rv" role="timer" aria-label="Kiraan detik">
+    <div><b id="cd">0</b><span>Hari</span></div><div><b id="ch">0</b><span>Jam</span></div><div><b id="cm">0</b><span>Minit</span></div><div><b id="cs">0</b><span>Saat</span></div>
+  </div>
+  <div class="row rv"><a class="btn p" data-href="maps" href="#" target="_blank" rel="noopener">Google Maps</a><a class="btn" data-href="waze" href="#" target="_blank" rel="noopener">Waze</a></div>
+</section>
+
+<section id="s4">
+  <p class="k rv">Majlis</p>
+  <h2 class="rv">Atur cara majlis</h2>
+  <ul class="log rv" id="log"></ul>
+</section>
+
+<section id="s5">
+  <p class="k rv">Kod Pakaian</p>
+  <h2 class="rv">Tema keluarga</h2>
+  <p class="rv" style="margin-top:14px">Kehadiran anda dengan warna tema akan menyerikan lagi majlis kami.</p>
+  <div class="sw rv" id="sw"></div>
+</section>
+
+<section id="s6">
+  <p class="k rv">RSVP</p>
+  <h2 class="rv">Sahkan kehadiran</h2>
+  <p class="rv" style="margin-top:14px">Mohon sahkan kehadiran anda sebelum [tarikh tutup RSVP].</p>
+  <div class="f rv">
+    <div><label for="nm">Nama</label><input id="nm" autocomplete="name"></div>
+    <div><label for="tp">No. telefon</label><input id="tp" type="tel" autocomplete="tel" inputmode="tel"></div>
+    <div><label for="st">Kehadiran</label><select id="st"><option>Hadir</option><option>Tidak dapat hadir</option></select></div>
+    <div><label for="px">Bilangan tetamu</label><input id="px" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
+    <div><label for="uc">Ucapan (pilihan)</label><textarea id="uc" rows="3"></textarea></div>
+    <button class="btn p" id="send" type="button" style="margin-top:8px">Hantar RSVP</button>
+    <p id="fs" role="status" aria-live="polite" style="margin:0;text-align:center"></p>
+  </div>
+</section>
+
+<section id="s7">
+  <svg class="rv" width="240" height="90" viewBox="0 0 240 90" fill="none" stroke="#8FA9C2" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true" style="margin-bottom:28px"><circle cx="200" cy="18" r="8" fill="#F4E6A8" stroke="none"/><circle cx="30" cy="14" r="1.4" fill="#F4E6A8" stroke="none"/><circle cx="90" cy="10" r="1.4" fill="#F4E6A8" stroke="none"/><circle cx="150" cy="22" r="1.4" fill="#F4E6A8" stroke="none"/><path d="M8 80L42 34l34 46"/><path d="M92 80l30-40 30 40M122 40v40" stroke="#F4E6A8"/><path d="M168 80l16-28 16 28"/><path d="M218 80q-6-10 0-18 6 8 0 18z" fill="#F4E6A8" stroke="none"/><path d="M0 80h240" stroke-opacity=".5"/></svg>
+  <h2 class="rv">Jutaan terima kasih</h2>
+  <p class="rv" style="margin-top:18px">Semoga Allah memberkati majlis ini dan melimpahkan rahmat kepada semua.<br>Doa restu anda amat kami hargai.</p>
+  <small class="rv">Wassalam · <span data-k="ini"></span></small>
+</section>
+
+<script>
+/* === EDIT BAHAGIAN INI SAHAJA === */
+const C={
+  ini:"P & L",
+  bride:"[Pengantin Perempuan]", groom:"[Pengantin Lelaki]",
+  brideFull:"[Nama Penuh Pengantin Perempuan]", groomFull:"[Nama Penuh Pengantin Lelaki]",
+  parentsBride:"[Nama Bapa] & [Nama Ibu]",
+  parentsGroom:"Putera kepada [Nama Bapa] & [Nama Ibu]",
+  date:"2027-06-12T11:00:00+08:00",
+  timeTxt:"[11.00 pagi – 4.00 petang]",
+  venue:"[Nama Dewan, Alamat Penuh]",
+  maps:"https://maps.google.com/", waze:"https://waze.com/ul",
+  sheet:"https://script.google.com/macros/s/AKfycbxPUtlQ6yHLbKxSGSOIbqbaPzOvkd_lQmOtbB7xpCafqnJReslQYuQRs2jOFDw17bhl/exec",
+  tema:[{n:"Pihak perempuan",c:"#1E3A6E",t:"Navy blue"},{n:"Pihak lelaki",c:"#8FA9C2",t:"Dusty blue"}],
+  log:[["[10.30 pagi]","Ketibaan tetamu"],["[11.00 pagi]","Kehadiran pengantin & bacaan doa"],["[12.00 tengah hari]","Santapan beradab"],["[3.00 petang]","Majlis bersurai"]]
+};
+/* === TAMAT === */
+const $=s=>document.querySelector(s), reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const D=new Date(C.date);
+C.dateLong=D.toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'});
+document.querySelectorAll('[data-k]').forEach(e=>e.textContent=C[e.dataset.k]);
+document.querySelectorAll('[data-href]').forEach(e=>e.href=C[e.dataset.href]);
+$('#log').innerHTML=C.log.map(l=>`<li><time>${l[0]}</time>${l[1]}</li>`).join('');
+$('#sw').innerHTML=C.tema.map(t=>`<div><i style="background:${t.c}"></i><span>${t.n}</span><p style="margin-top:6px">${t.t}</p></div>`).join('');
+function tick(){let d=Math.max(0,D-Date.now())/1000;$('#cd').textContent=Math.floor(d/86400);$('#ch').textContent=Math.floor(d%86400/3600);$('#cm').textContent=Math.floor(d%3600/60);$('#cs').textContent=Math.floor(d%60)}
+tick();setInterval(tick,1000);
+$('#send').onclick=async()=>{const st=$('#fs'),b=$('#send'),n=$('#nm').value.trim();if(!n){st.textContent='Sila isi nama anda.';return}
+if(!C.sheet){st.textContent='Borang belum disambungkan.';return}
+b.disabled=true;st.textContent='Menghantar…';
+try{await fetch(C.sheet,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({nama:n,telefon:$('#tp').value.trim(),kehadiran:$('#st').value,bilangan:$('#px').value,ucapan:$('#uc').value.trim()})});st.textContent='Terima kasih! Jawapan anda telah dihantar.';b.textContent='Dihantar ✓'}
+catch(e){st.textContent='Maaf, tidak dapat menghantar. Sila cuba lagi.';b.disabled=false}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*.12+'s';io.observe(e)});
+function gauge(){const m=document.documentElement,p=scrollY/Math.max(1,m.scrollHeight-innerHeight);$('#gm').textContent=Math.round(p*30)+' m';$('#gu').style.top=(p*112)+'px'}
+addEventListener('scroll',gauge,{passive:true});gauge();
+/* gelembung */
+const cv=$('#bub'),x=cv.getContext('2d');let W,H,B=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+if(!reduce){for(let i=0;i<30;i++)B.push({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()*5,v:.15+Math.random()*.5,p:Math.random()*6});
+(function f(){x.clearRect(0,0,W,H);x.strokeStyle='rgba(143,169,194,.38)';B.forEach(b=>{b.y-=b.v;b.p+=.02;if(b.y<-10){b.y=H+10;b.x=Math.random()*W}x.beginPath();x.arc(b.x+Math.sin(b.p)*8,b.y,b.r,0,7);x.stroke()});requestAnimationFrame(f)})()}
+</script>
+</body>
+</html>
