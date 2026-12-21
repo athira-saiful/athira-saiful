@@ -44,6 +44,12 @@ h1,h2,p{margin-top:0}h2{font:500 clamp(36px,8vw,52px)/1.05 var(--serif);color:va
 #gauge .track{height:116px;width:2px;background:#c6d3d5;position:relative}#gauge .fill{position:absolute;top:0;left:-2px;width:6px;height:8px;border-radius:5px;background:linear-gradient(#c8a37b,#4f819c);transition:height .12s linear}
 .rsvp-jump{position:fixed;z-index:30;bottom:max(13px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid #caa77f;background:#784255;color:#fff8ee;border-radius:25px;text-decoration:none;min-height:40px;padding:9px 20px;box-shadow:0 4px 18px #23364a45;font-size:12px;font-weight:600}
 .reveal{opacity:1;transform:none}
+/* Scroll reveal: text rises in every time it enters the screen */
+.sr-on .sr{opacity:0;translate:0 30px;filter:blur(7px)}
+.sr-on .sr.from-left{translate:-34px 0}
+.sr-on .sr.pop{translate:0 18px;scale:.9}
+.sr-on .sr.in{opacity:1;translate:0 0;scale:1;filter:none;transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--sd,0s),translate .9s cubic-bezier(.2,.7,.2,1) var(--sd,0s),scale .9s cubic-bezier(.2,.7,.2,1) var(--sd,0s),filter .9s ease var(--sd,0s)}
+@media(prefers-reduced-motion:reduce){.sr-on .sr,.sr-on .sr.in{opacity:1!important;translate:none!important;scale:none!important;filter:none!important}}
 /* Hand-built animated characters, traditional silhouettes */
 .couple-stage{width:min(100%,540px);height:160px;position:relative;z-index:3;margin:5px auto 0;overflow:hidden}
 .couple-stage:before{content:"";position:absolute;bottom:13px;left:6%;width:88%;height:24px;background:#e3d6ad;border-radius:50%;box-shadow:0 0 18px #f9f2ce7a}
@@ -495,5 +501,23 @@ function open(){
 }
 seal.addEventListener("click",open);
 entrance.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();open()}else if(e.key==="Tab"&&!opened){e.preventDefault();seal.focus()}});
+})();
+
+/* Scroll reveal for text and cards */
+(()=>{
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const sel='main .eyebrow,main h2,main .bodycopy,main .journey-quote,main .datebox,main .smallcaps,main .parents,main .bismillah,main .names,main .quran-verse>*,main .venue,main .address,main .countdown,main .actions,main .timeline li,main .family-swatch,main #rsvp-form label,main .boat-caption,main .footnote,main .scroll-link,main .floral-divider,main .ornament';
+const els=[...document.querySelectorAll(sel)];
+const count=new Map();
+els.forEach(el=>{
+ const p=el.parentElement,i=count.get(p)||0;count.set(p,i+1);
+ el.classList.add('sr');
+ if(el.matches('.timeline li'))el.classList.add('from-left');
+ if(el.matches('.family-swatch,.datebox,.countdown'))el.classList.add('pop');
+ el.style.setProperty('--sd',Math.min(i,6)*.1+'s');
+});
+document.documentElement.classList.add('sr-on');
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(el=>io.observe(el));
 })();
 </script></body></html>
