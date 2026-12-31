@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Athira and Saiful//Wedding Invitation//MS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:athira-saiful-20270613@wedding-invitation
+DTSTAMP:20261224T010000Z
+DTSTART:20270613T033000Z
+DTEND:20270613T080000Z
+SUMMARY:Walimatulurus Athira & Saiful
+LOCATION:KT Ballroom\, No. 2\, Jalan Pudina 24/39A\, Seksyen 24\, 40300 Sha
+ h Alam\, Selangor\, Malaysia
+DESCRIPTION:Jemputan Walimatulurus Athira dan Saiful.
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
